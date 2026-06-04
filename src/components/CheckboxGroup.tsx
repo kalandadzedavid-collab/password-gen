@@ -1,19 +1,37 @@
+import React from "react";
 
+// 1. Declare the shape of your options state
+interface Options {
+  uppercase: boolean;
+  lowercase: boolean;
+  numbers: boolean;
+  symbols: boolean;
+}
 
-const CheckboxGroup = ({options, setOptions}) => {
-  // 1. Single state object for all choices
- 
+// 2. Define the exact types for the incoming component props
+interface CheckboxGroupProps {
+  options: Options;
+  setOptions: React.Dispatch<React.SetStateAction<Options>>;
+}
 
-  // 2. A single, dynamic change handler
-  const handleCheckboxChange = (key) => {
-    setOptions((prev) => ({
+// 3. Define the strict layout for the loop array items
+interface CheckboxConfigItem {
+  id: keyof Options; // Forces ID to exactly be 'uppercase' | 'lowercase' | etc.
+  label: string;
+}
+
+const CheckboxGroup: React.FC<CheckboxGroupProps> = ({ options, setOptions }) => {
+  
+  // 4. Type the incoming key parameter so TypeScript knows it's a valid property
+  const handleCheckboxChange = (key: keyof Options) => {
+    setOptions((prev: Options) => ({
       ...prev,
-      [key]: !prev[key], // Toggles the specific boolean
+      [key]: !prev[key], 
     }));
   };
 
-  // 3. Array configurations to map through (saves you from writing repetitive HTML)
-  const checkboxConfig = [
+  // 5. Enforce our config array mapping types
+  const checkboxConfig: CheckboxConfigItem[] = [
     { id: "uppercase", label: "Include Uppercase Letters" },
     { id: "lowercase", label: "Include Lowercase Letters" },
     { id: "numbers", label: "Include Numbers" },
@@ -45,7 +63,7 @@ const CheckboxGroup = ({options, setOptions}) => {
             >
               {/* Checkmark Icon */}
               <svg
-                className={`w-3 h-3 text-[#18171f] stroke-4 transition-all duration-150 ${
+                className={`w-3 h-3 text-[#18171f] stroke-[4] transition-all duration-150 ${
                   isChecked ? "opacity-100 scale-100" : "opacity-0 scale-50"
                 }`}
                 fill="none"
