@@ -1,0 +1,79 @@
+/* Container styling to match the dark theme */
+.slider-container {
+  background-color: #24232c;
+  padding: 24px;
+  width: 320px;
+  max-width: 400px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace; /* Monospace font from your image */
+  box-sizing: border-box;
+}
+
+/* Header placement */
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.slider-label {
+  color: #e6e5ea;
+  font-size: 16px;
+}
+
+.slider-value {
+  color: #a4ffaf; /* Mint green color */
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* Base slider resets */
+.custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  outline: none;
+  cursor: pointer;
+  /* Dynamic gradient using the --progress variable from React */
+  background: linear-gradient(
+    to right,
+    #a4ffaf 0%,
+    #a4ffaf var(--progress),
+    #18171f var(--progress),
+    #18171f 100%
+  );
+}
+
+/* --- Webkit Browsers (Chrome, Safari, Edge, Opera) --- */
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e6e5ea;
+  transition: background-color 0.1s ease;
+}
+
+/* Optional: Add hover/active state matching Frontend Mentor styles */
+.custom-slider::-webkit-slider-thumb:hover {
+  background: #18171f;
+  border: 2px solid #a4ffaf;
+}
+
+/* --- Firefox Browsers --- */
+.custom-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #e6e5ea;
+  transition: background-color 0.1s ease;
+  cursor: pointer;
+}
+
+.custom-slider::-moz-range-thumb:hover {
+  background: #18171f;
+  border: 2px solid #a4ffaf;
+}
